@@ -277,29 +277,43 @@
             </li>
           </ul>
         </div>
-        <form class="form" onsubmit="event.preventDefault(); this.querySelector('.form-ok').hidden = false;">
+        <form class="form" id="contactForm" novalidate data-state="idle">
           <label class="field">
             <span>Nombre y apellidos</span>
-            <input type="text" name="name" required />
+            <input type="text" name="name" id="cf-name" required aria-describedby="cf-name-error" />
+            <span class="field-error" id="cf-name-error" hidden></span>
           </label>
           <label class="field">
             <span>Empresa</span>
-            <input type="text" name="company" />
+            <input type="text" name="company" id="cf-company" />
           </label>
           <label class="field">
             <span>Email</span>
-            <input type="email" name="email" required />
+            <input type="email" name="email" id="cf-email" required aria-describedby="cf-email-error" />
+            <span class="field-error" id="cf-email-error" hidden></span>
           </label>
           <label class="field">
             <span>Teléfono</span>
-            <input type="tel" name="phone" />
+            <input type="tel" name="phone" id="cf-phone" aria-describedby="cf-phone-error" />
+            <span class="field-error" id="cf-phone-error" hidden></span>
           </label>
           <label class="field field-full">
             <span>¿Qué necesitas?</span>
-            <textarea name="message" rows="4" required></textarea>
+            <textarea name="message" id="cf-message" rows="4" required aria-describedby="cf-message-error"></textarea>
+            <span class="field-error" id="cf-message-error" hidden></span>
           </label>
-          <button type="submit" class="btn btn-primary btn-full">Enviar mensaje</button>
-          <p class="form-ok" hidden>¡Gracias! Te responderemos en menos de 24h.</p>
+          <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="btn btn-primary btn-full" id="cf-submit">
+            <span class="cf-spinner" aria-hidden="true"></span>
+            <span id="cf-submit-label">Enviar mensaje</span>
+          </button>
+          <div class="form-panel form-success" role="status" id="cf-success" hidden>
+            <p>¡Gracias! Te responderemos en menos de 24h.</p>
+            <button type="button" class="btn btn-ghost" id="cf-reset">Enviar otro mensaje</button>
+          </div>
+          <div class="form-panel form-error" role="alert" id="cf-error-panel" hidden>
+            <p>Algo salió mal al enviar el mensaje. Inténtalo de nuevo.</p>
+          </div>
         </form>
       </div>
     </section>
