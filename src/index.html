@@ -314,6 +314,10 @@
           <div class="form-panel form-error" role="alert" id="cf-error-panel" hidden>
             <p>Algo salió mal al enviar el mensaje. Inténtalo de nuevo.</p>
           </div>
+          <div class="form-panel form-consent-notice" role="alert" id="cf-consent-notice" hidden>
+            <p>Necesitamos tu consentimiento antes de enviar el mensaje.</p>
+            <button type="button" class="btn btn-ghost" id="cf-consent-review">Revisar consentimiento</button>
+          </div>
         </form>
       </div>
     </section>
@@ -355,6 +359,8 @@
       <span>Hecho con ❄ en Bizkaia</span>
     </div>
   </footer>
+
+  <div id="cc-banner" hidden></div>
 
   <script src="script.js"></script>
 </body>
