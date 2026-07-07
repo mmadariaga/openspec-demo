@@ -71,6 +71,10 @@
   --form-bg: #ffffff;
   --form-ok-bg: #e6f7ec;
   --form-ok-fg: #18794e;
+  --form-err-bg: #fdeaea;
+  --form-err-fg: #c0392b;
+  --form-err-ring: 0 0 0 3px rgba(192, 57, 43, 0.2);
+  --form-sending-fg: rgba(255, 255, 255, 0.92);
   --focus-ring: 0 0 0 3px rgba(25, 182, 230, 0.2);
 
   /* Footer */
@@ -155,6 +159,10 @@
   --form-bg: #0f1729;
   --form-ok-bg: rgba(40, 120, 80, 0.2);
   --form-ok-fg: #4ade80;
+  --form-err-bg: rgba(192, 57, 43, 0.18);
+  --form-err-fg: #f87171;
+  --form-err-ring: 0 0 0 3px rgba(248, 113, 113, 0.22);
+  --form-sending-fg: rgba(255, 255, 255, 0.92);
   --focus-ring: 0 0 0 3px rgba(25, 182, 230, 0.25);
 
   /* Footer */
@@ -767,16 +775,77 @@ a { color: inherit; text-decoration: none; }
 }
 .field textarea { resize: vertical; }
 .form .btn { grid-column: 1 / -1; }
-.form-ok {
+.form [hidden] { display: none; }
+
+/* Invalid fields */
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--form-err-fg);
+}
+.field input[aria-invalid="true"]:focus,
+.field textarea[aria-invalid="true"]:focus {
+  border-color: var(--form-err-fg);
+  box-shadow: var(--form-err-ring);
+}
+
+/* Per-field error message */
+.field-error {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--form-err-fg);
+  margin-top: 2px;
+}
+
+/* Honeypot — off-screen, not display:none so bots still fill it */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Submit button spinner */
+.cf-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: cf-spin 0.6s linear infinite;
+}
+@keyframes cf-spin {
+  to { transform: rotate(360deg); }
+}
+form[data-state="sending"] .cf-spinner { display: inline-block; }
+form[data-state="sending"] #cf-submit-label { color: var(--form-sending-fg); }
+
+/* Success / error panels */
+.form-panel {
+  display: block;
   grid-column: 1 / -1;
   margin: 0;
-  background: var(--form-ok-bg);
-  color: var(--form-ok-fg);
-  padding: 10px 14px;
+  padding: 14px 16px;
   border-radius: 10px;
   font-weight: 500;
   text-align: center;
 }
+.form-panel p { margin: 0 0 8px; }
+.form-panel p:last-child { margin-bottom: 0; }
+.form-success {
+  background: var(--form-ok-bg);
+  color: var(--form-ok-fg);
+}
+.form-error {
+  background: var(--form-err-bg);
+  color: var(--form-err-fg);
+}
+.form-success .btn { margin-top: 10px; }
+
 @media (max-width: 560px) { .form { grid-template-columns: 1fr; } }
 
 /* Footer */
